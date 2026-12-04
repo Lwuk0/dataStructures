@@ -8,9 +8,8 @@ def display(root, level = 0, prefix = ""):
     if root is None: return
 
     print("   " * (level - 1) + prefix + str(root.value))
-
-    display(root.left, level + 1, "  L ")
-    display(root.right, level + 1, "  R ")
+    display(root.left, level + 1, "  🡐  ")
+    display(root.right, level + 1, "  🡒  ")
 
 root = Node('A')
 root.left = Node('B')
