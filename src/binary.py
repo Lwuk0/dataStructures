@@ -19,4 +19,6 @@ root.left.right = Node('E')
 root.right.left = Node('F')
 root.right.right = Node('G')
 
+print("Display:")
+print("a de cima é sempre a esquerda!!")
 display(root)
