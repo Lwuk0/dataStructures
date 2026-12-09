@@ -12,16 +12,16 @@ class Node:
         for child in self.children:
             child.display(level + 1)
 
-# testando; pra remover quando haver um benchmark
-root = Node("A")
-b = Node("B")
-c = Node("C")
-d = Node("D")
+if __name__ == "__main__":
+    root = Node("A")
+    b = Node("B")
+    c = Node("C")
+    d = Node("D")
 
-root.add(b)
-root.add(c)
-root.add(d)
-b.add(Node("E"))
-b.add(Node("F"))
-c.add(Node("G"))
-root.display()
+    root.add(b)
+    root.add(c)
+    root.add(d)
+    b.add(Node("E"))
+    b.add(Node("F"))
+    c.add(Node("G"))
+    root.display()

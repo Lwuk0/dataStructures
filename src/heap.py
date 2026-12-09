@@ -51,11 +51,11 @@ class MinHeap:
     def display(self):
         print("Heap:", self.heap)
 
-# testando; pra remover quando haver um benchmark
-h = MinHeap()
-for value in [3, 20, 15, 7, 10, 8, 4, 9, 1]:
-    h.add(value)
+if __name__ == "__main__":
+    h = MinHeap()
+    for value in [3, 20, 15, 7, 10, 8, 4, 9, 1]:
+        h.add(value)
 
-h.display()
-print("o menor removido:", h.extract_min())
-h.display()
+    h.display()
+    print("o menor removido:", h.extract_min())
+    h.display()
