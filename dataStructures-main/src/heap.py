@@ -1,0 +1,49 @@
+class MinHeap:
+    def __init__(self):
+        self.heap = []
+
+    def add(self, value):
+        self.heap.append(value)
+        index = len(self.heap) - 1
+
+        while index > 0:
+            parent = (index - 1) // 2
+
+            if self.heap[index] < self.heap[parent]:
+                self.heap[index], self.heap[parent] = (self.heap[parent], self.heap[index])
+                index = parent
+            else:
+                break
+
+    def extract_min(self):
+        if not self.heap:
+            return None
+
+        minimum = self.heap[0]
+        last = self.heap.pop()
+
+        if self.heap:
+            self.heap[0] = last
+            self.reorder(0)
+
+        return minimum
+
+    def reorder(self, index):
+        size = len(self.heap)
+        smallest = index
+
+        left = 2 * index + 1
+        right = 2 * index + 2
+
+        if left < size and self.heap[left] < self.heap[smallest]:
+            smallest = left
+
+        if right < size and self.heap[right] < self.heap[smallest]:
+            smallest = right
+
+        if smallest != index:
+            self.heap[index], self.heap[smallest] = (self.heap[smallest], self.heap[index])
+            self.reorder(smallest)
+
+    def display(self):
+        print("Heap:", self.heap)
